@@ -1,0 +1,265 @@
+:root {
+  --bg-dark: #000000;
+  --coral: #FF5E7E;
+  --coral-bright: #FF708D;
+  --teal: #00C7B7;
+
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-cta: 0 6px 20px rgba(255, 94, 126, 0.35);
+  --shadow-cta-hover: 0 10px 26px rgba(255, 94, 126, 0.45);
+}
+
+html,
+body {
+  font-family: 'Geist', 'Manrope', sans-serif;
+  background-color: var(--bg-dark);
+  font-style: normal;
+}
+
+/* Part B1 Named Text Styles */
+.heading-1 {
+  font-size: 3.75rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.heading-2 {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.heading-3 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+}
+
+.body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}
+
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+
+/* Text shadows for legibility over dark portrait (no gradient scrim per B4) */
+.kicker-shadow {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.body-shadow {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* B5 Dark-theme hero heading gradient (#FFFFFF -> #9B9B9B) */
+.hero-heading {
+  max-width: 680px;
+  text-wrap: balance;
+  background-image: linear-gradient(to right, #FFFFFF, #9B9B9B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+@media (min-width: 640px) {
+  .hero-heading {
+    font-size: 3rem;
+    line-height: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-heading {
+    font-size: 3.75rem;
+    line-height: 1;
+  }
+}
+
+.tagline-copy {
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.message-copy {
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+/* Layer 0: Background portrait celebration zoom (1 -> 1.03 -> 1, base curve, duration-500) */
+.hero-bg {
+  will-change: transform;
+}
+
+.hero-bg.is-zooming {
+  animation: heroCelebrateZoom 500ms var(--ease-base);
+}
+
+@keyframes heroCelebrateZoom {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Primary CTA states (Part B7 + B9) */
+.btn-celebrate {
+  background-color: var(--coral);
+  box-shadow: var(--shadow-cta);
+  transition:
+    background-color 300ms var(--ease-base),
+    transform 300ms var(--ease-base),
+    box-shadow 300ms var(--ease-base);
+}
+
+.btn-celebrate:hover {
+  background-color: var(--coral-bright);
+  transform: scale(1.03);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.btn-celebrate:active {
+  transform: scale(0.98);
+}
+
+.btn-celebrate:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
+}
+
+/* Layer 2: Bottom controls bar reveal (transform + opacity, base curve, duration-500) */
+.controls-bar {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 500ms var(--ease-base),
+    transform 500ms var(--ease-base);
+}
+
+.controls-bar.is-hidden {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.music-btn {
+  color: var(--teal);
+  transition:
+    background-color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+.music-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(1.04);
+}
+
+.music-btn:active {
+  transform: scale(0.98);
+}
+
+.music-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.music-btn .icon-pause {
+  display: none;
+}
+
+.music-btn[aria-pressed="true"] .icon-play {
+  display: none;
+}
+
+.music-btn[aria-pressed="true"] .icon-pause {
+  display: inline-block;
+}
+
+.wish-pill {
+  transition:
+    background-color 300ms var(--ease-base),
+    transform 300ms var(--ease-base);
+}
+
+.wish-pill:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.02);
+}
+
+.wish-pill:active {
+  transform: scale(0.98);
+}
+
+.wish-pill:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.wish-heart {
+  color: var(--coral);
+}
+
+.wish-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion (Part B7 + spec): skip zoom & bar reveal animation; show bar immediately */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg.is-zooming {
+    animation: none;
+  }
+
+  .controls-bar,
+  .controls-bar.is-hidden {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    visibility: visible;
+    transition: none;
+  }
+
+  .btn-celebrate,
+  .music-btn,
+  .wish-pill {
+    transition: opacity 300ms var(--ease-base), background-color 300ms var(--ease-base);
+  }
+
+  .btn-celebrate:hover,
+  .btn-celebrate:active,
+  .music-btn:hover,
+  .music-btn:active,
+  .wish-pill:hover,
+  .wish-pill:active {
+    transform: none;
+  }
+}
