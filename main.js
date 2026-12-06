@@ -92,7 +92,7 @@
 
   // Music playback: new Audio on load, plus anywhere-tap & keypress fallback for mobile/desktop
   const musicBtn = document.getElementById('music-btn');
-  const AUDIO_SRC = './assets/birthday.mp3';
+  const AUDIO_SRC = './birthday.mp3';
   let birthdayAudio = null;
   let hasPlayedOnce = false;
 
